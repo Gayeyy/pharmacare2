@@ -1,0 +1,188 @@
+@import "@fontsource-variable/hanken-grotesk";
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------------------
+   PharmaCare tasarım belirteçleri (tek kaynak).
+   - Zemin ılık kırık beyaz, yüzeyler beyaz; tek vurgu koyu yeşil.
+   - Anlamlı durum renkleri: tehlike / dikkat / başarı (= vurgu yeşili) — her
+     durum renginin açık tonu da burada tanımlı.
+   - Yükseklik tek kez bildirilir: sayfadaki paneller ince çerçeve + gölgesiz;
+     yüzen katmanlar (modal, sohbet, alt bar) yumuşak gölge.
+   - Yazı: uygulamayla paketlenen değişken Hanken Grotesk (latin-ext: Türkçe
+     destekli); CDN yok. Başarısızlıkta sistem yığını yedek.
+--------------------------------------------------------------------------- */
+:root {
+  color-scheme: light;
+
+  --pc-ink: #15191c;            /* başlık ve ana metin */
+  --pc-body: #3b4148;           /* gövde metni (beyazda ~10:1) */
+  --pc-muted: #646b73;          /* üst veri / ikincil metin (beyazda ~5.4:1) */
+  --pc-accent: #0f6b4f;         /* tek vurgu rengi — beyaz metinle ~6.4:1 */
+  --pc-accent-strong: #0b5540;  /* hover / aktif ucu */
+  --pc-accent-soft: #e6f1ec;    /* vurgunun açık tonu (seçim, rozet zemini) */
+  --pc-canvas: #f7f6f3;         /* uygulama zemini (ılık kırık beyaz) */
+  --pc-card: #ffffff;           /* panel zemini */
+  --pc-subtle: #f1efea;         /* panel içi ikincil zemin */
+  --pc-border: #e4e1da;         /* panel çerçevesi */
+  --pc-border-strong: #d8d4cb;  /* çerçeveli ikincil düğme çerçevesi */
+  --pc-danger: #b3261e;
+  --pc-danger-soft: #fbeae8;
+  --pc-warning: #8a5200;
+  --pc-warning-soft: #fbf0dc;
+  --pc-success: #0f6b4f;
+  --pc-info-soft: #edeeef;      /* nötr bilgi zemini */
+  --pc-radius-panel: 12px;      /* paneller */
+  --pc-radius-control: 10px;    /* düğme / alan */
+}
+
+/* Tailwind v4: belirteçleri utility adlarına bağla (bg-card, text-ink,
+   border-line, bg-accent-soft …). "inline": değerler var() olarak kalır. */
+@theme inline {
+  --color-canvas: var(--pc-canvas);
+  --color-card: var(--pc-card);
+  --color-subtle: var(--pc-subtle);
+  --color-line: var(--pc-border);
+  --color-line-strong: var(--pc-border-strong);
+  --color-ink: var(--pc-ink);
+  --color-body: var(--pc-body);
+  --color-muted: var(--pc-muted);
+  --color-accent: var(--pc-accent);
+  --color-accent-strong: var(--pc-accent-strong);
+  --color-accent-soft: var(--pc-accent-soft);
+  --color-danger: var(--pc-danger);
+  --color-danger-soft: var(--pc-danger-soft);
+  --color-warning: var(--pc-warning);
+  --color-warning-soft: var(--pc-warning-soft);
+  --color-info-soft: var(--pc-info-soft);
+}
+
+html {
+  font-size: 18px;
+}
+
+/* Telefon: kök 16px — gövde 16px, üst veri 14px olur (masaüstünde 18/15,75);
+   rem tabanlı dolgu ve 44px dokunma hedefi de aynı oranda toplanır. */
+@media (max-width: 639px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+/* "Büyük yazı modu": tüm rem tabanlı boyutları ~%33 büyütür */
+html.a11y-large {
+  font-size: 24px;
+}
+
+@media (max-width: 639px) {
+  html.a11y-large {
+    font-size: 21px;
+  }
+}
+
+body {
+  background-color: var(--pc-canvas);
+  color: var(--pc-body);
+  font-family: "Hanken Grotesk Variable", ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Başlıklar: koyu mürekkep, 700, sıkı harf aralığı, dengeli satır */
+h1, h2, h3, h4 {
+  color: var(--pc-ink);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+/* Uzun gövde metni: konforlu satır uzunluğu */
+p {
+  text-wrap: pretty;
+}
+
+/* Sayılar (doz, saat, mesafe, sayım): tabular basamak */
+.pc-num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Yatay kaydırılabilir şeritlerde kaydırma çubuğunu görsel olarak gizle
+   (kaydırma işlevi korunur; içerik yarım düğmeyle kaydırılabilir olduğunu
+   gösterir). */
+.pc-no-scrollbar {
+  scrollbar-width: none;
+}
+
+.pc-no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Klavye gezinmesinde belirgin vurgu halkası */
+*:focus-visible {
+  outline: 3px solid var(--pc-accent);
+  outline-offset: 2px;
+}
+
+/* Tarayıcının kendi çizdiği yüzeyler de tasarımı taşır:
+   metin seçimi, imleç rengi ve kaydırma çubukları palete temas eder. */
+::selection {
+  background-color: var(--pc-accent-soft);
+  color: var(--pc-ink);
+}
+
+caret-color: var(--pc-accent);
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--pc-border) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+*::-webkit-scrollbar-thumb {
+  background-color: var(--pc-border);
+  border: 3px solid transparent;
+  border-radius: 8px;
+  background-clip: content-box;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* ---------------------------------------------------------------------------
+   Tek yazarlı geçiş: bir doz "alındı" işaretlendiğinde zaman çizgisindeki
+   onay işareti 200 ms'de yerine oturur (ease-out). Başka süs hareketi yok;
+   prefers-reduced-motion'da tamamen kapanır.
+--------------------------------------------------------------------------- */
+@keyframes pc-check-in {
+  from {
+    opacity: 0;
+    transform: scale(0.55);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.pc-check-in {
+  animation: pc-check-in 200ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pc-check-in {
+    animation: none;
+  }
+  .animate-pulse,
+  .animate-spin {
+    animation-duration: 0s;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}

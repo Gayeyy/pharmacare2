@@ -1,0 +1,18 @@
+# PharmaCare backend bağımlılıkları.
+# Kurulum: pip install -r requirements.txt (Python 3.12+)
+# Sürümler, çalıştırıldığı ortamda doğrulanmış alt sınırlarla sabitlenmiştir.
+
+fastapi>=0.165.2
+uvicorn[standard]>=0.55.0
+python-multipart>=0.0.34
+pillow>=13.0.0
+pytesseract>=0.3.13
+rapidfuzz>=3.14.7
+httpx>=0.29.0
+python-dotenv>=1.2.4
+
+# Veri üretim betikleri için (scripts/build_drug_catalog.py)
+openpyxl>=3.1.5
+
+# Testler için (backend/tests)
+pytest>=9.2.0

@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Ortam değişkenleri (anahtarlar) — depoya girmez; yalnız .env.example kalır
+.env
+.env.*
+!.env.example
+
+# Otomatik üretilen gizli anahtar ve veritabanı
+# (kullanıcı hesapları + oturum imzalama anahtarı: asla depoya girmez)
+backend/data/secret.key
+backend/data/*.db
+*.db
+
+# Derleme bayt kodu
+__pycache__/
+*.pyc
+
+# Impeccable çalışma dosyaları (ekran sözleşmeleri, eleştiri arşivi)
+# Resmî belgeler PRODUCT.md ve DESIGN.md olarak depoda durur.
+.impeccable/
+
+# TİTCK canlı arama önbelleği (24 saat; çalışma zamanında üretilir)
+backend/data/titck_cache.json
+
+# Test / araç çıktıları
+.pytest_cache/
+coverage/
+
+# Node / frontend derleme çıktıları
+node_modules/
+dist/
+
+# İşletim sistemi
+.DS_Store
